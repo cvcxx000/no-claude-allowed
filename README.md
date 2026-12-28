@@ -36,6 +36,7 @@ xdg-open index.html    # Linux
 门口挂的牌子是态度，闸机是事实。想看清楚闸机怎么运作的，读这份整理：
 
 **[docs/封号机制.md](docs/封号机制.md)** — Anthropic 封号机制的全量公开信息整理
+（排版版本：[docs/mechanism.html](docs/mechanism.html)，首页右下角也有入口）
 
 - 官方三类封禁理由与五级处置
 - 地区穿透审查（2026-11-12 生效）：位置、主体注册地、股权控制链三层禁令
@@ -48,11 +49,20 @@ xdg-open index.html    # Linux
 
 ```
 .
-├── index.html          # 全部内容：结构、样式、脚本
+├── index.html              # 全部内容：结构、样式、脚本
 ├── docs/
-│   └── 封号机制.md      # 封号机制整理（含来源清单）
+│   ├── 封号机制.md          # 封号机制整理（含来源清单，唯一事实来源）
+│   └── mechanism.html      # 上面那份的排版版本，由 tools/build.py 生成
+├── tools/
+│   └── build.py            # md → html（依赖 python-markdown）
 ├── README.md
 └── LICENSE
+```
+
+改完 `docs/封号机制.md` 后重新生成页面：
+
+```bash
+python3 tools/build.py
 ```
 
 ## 许可

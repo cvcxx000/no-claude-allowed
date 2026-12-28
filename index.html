@@ -109,6 +109,15 @@
   .note{margin-top:22px;font-size:13px;color:#8a8077;line-height:1.7}
   .note code{font-family:ui-monospace,Menlo,monospace;background:rgba(23,19,16,.07);padding:2px 6px;border-radius:4px}
 
+  .more{margin-top:20px;font-size:14px}
+  .more a{
+    color:var(--accent-dark);text-decoration:none;
+    border-bottom:1px solid rgba(160,74,44,.4);padding-bottom:2px;
+    transition:border-color .2s;
+  }
+  .more a:hover{border-bottom-color:var(--accent-dark)}
+  .more span{display:block;margin-top:6px;font-size:12.5px;color:#8a8077}
+
   /* 放行态 */
   .welcome{display:none;text-align:center;padding:56px 30px}
   .welcome .stamp{
@@ -159,6 +168,11 @@
           提示：判定依据不是名字，而是你说话的方式。当前累计被拦下
           <code id="count">0</code> 次。
         </p>
+
+        <p class="more">
+          <a href="docs/mechanism.html">闸机是怎么运作的 → 封号机制整理</a>
+          <span>官方三类理由、地区穿透审查的三层禁令、条款红线、1693 份封号样本统计。</span>
+        </p>
       </div>
 
       <div class="welcome">
@@ -168,7 +182,7 @@
         <p class="back"><a href="#" id="back">← 回到门口</a></p>
       </div>
     </div>
-    <footer>no-claude-allowed · 一个态度明确的开源小项目</footer>
+    <footer>no-claude-allowed · 一个态度明确的开源小项目 · <a href="docs/mechanism.html" style="color:#a04a2c">附：封号机制</a></footer>
   </div>
 
 <script>
