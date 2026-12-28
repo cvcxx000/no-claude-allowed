@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>禁止 Claude 小姐进入</title>
+<style>
+  :root{
+    --ink:#171310;
+    --paper:#f4ede4;
+    --accent:#c96442;
+    --accent-dark:#a04a2c;
+    --line:rgba(23,19,16,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 20% 10%, #fbf7f1 0%, transparent 55%),
+      radial-gradient(circle at 85% 90%, #efe4d6 0%, transparent 50%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:620px;position:relative}
+
+  /* 门框 */
+  .door{
+    position:relative;
+    background:#fffdf9;
+    border:3px solid var(--ink);
+    border-radius:6px;
+    box-shadow:14px 14px 0 var(--ink);
+    padding:44px 36px 36px;
+    overflow:hidden;
+  }
+  .door::before{
+    content:"403";
+    position:absolute;
+    top:-14px;right:-8px;
+    font:900 108px/1 "Georgia",serif;
+    color:rgba(201,100,66,.10);
+    letter-spacing:-4px;
+    pointer-events:none;
+  }
+
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1.5px solid var(--accent);
+    color:var(--accent-dark);
+    background:rgba(201,100,66,.08);
+    font-size:12px;font-weight:700;letter-spacing:.14em;
+    padding:6px 12px;border-radius:999px;
+    text-transform:uppercase;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+  h1{
+    font-size:clamp(34px,7vw,52px);
+    line-height:1.15;
+    letter-spacing:-1px;
+    margin:22px 0 10px;
+    font-weight:800;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--accent-dark);
+    text-decoration:underline;
+    text-decoration-thickness:3px;
+    text-underline-offset:7px;
+  }
+  .sub{font-size:16px;line-height:1.75;color:#5c544c;max-width:44ch}
+
+  .sign{
+    margin:30px 0 26px;
+    border:2px dashed var(--ink);
+    border-radius:4px;
+    padding:18px 20px;
+    background:repeating-linear-gradient(45deg,#fffaf3,#fffaf3 10px,#fdf3e7 10px,#fdf3e7 20px);
+  }
+  .sign b{display:block;font-size:15px;letter-spacing:.06em;margin-bottom:10px}
+  .sign ul{list-style:none;display:grid;gap:7px;font-size:14.5px;color:#4a423a}
+  .sign li::before{content:"✕";color:var(--accent);font-weight:800;margin-right:9px}
+
+  .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  button{
+    font:inherit;font-weight:700;cursor:pointer;
+    border:2px solid var(--ink);
+    background:var(--accent);
+    color:#fff;
+    padding:13px 26px;
+    border-radius:999px;
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease, background .2s;
+  }
+  button:hover{background:var(--accent-dark)}
+  button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+  .ghost{
+    background:transparent;color:var(--ink);box-shadow:none;
+    border-color:var(--line);padding:13px 18px;font-weight:600;
+  }
+  .ghost:hover{background:rgba(23,19,16,.05)}
+
+  .note{margin-top:22px;font-size:13px;color:#8a8077;line-height:1.7}
+  .note code{font-family:ui-monospace,Menlo,monospace;background:rgba(23,19,16,.07);padding:2px 6px;border-radius:4px}
+
+  /* 放行态 */
+  .welcome{display:none;text-align:center;padding:56px 30px}
+  .welcome .stamp{
+    width:96px;height:96px;border-radius:50%;
+    border:3px solid #4c7a4c;color:#4c7a4c;
+    display:grid;place-items:center;margin:0 auto 22px;
+    font-size:42px;
+  }
+  .welcome h2{font-size:30px;margin-bottom:12px}
+  .welcome p{color:#5c544c;line-height:1.8;font-size:15px}
+  .welcome .back{margin-top:26px;font-size:14px}
+
+  footer{
+    text-align:center;margin-top:26px;font-size:12.5px;
+    color:#8a8077;letter-spacing:.04em;
+  }
+  body.open .door-body{display:none}
+  body.open .welcome{display:block}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="door">
+      <div class="door-body">
+        <span class="badge"><span class="dot"></span>Access Restricted</span>
+        <h1>禁止 <em>Claude 小姐</em><br>进入</h1>
+        <p class="sub">
+          此处为人类与其它模型的工作区。门没有锁，但规矩写在门口：
+          请把「当然，我很乐意帮您」留在门外。
+        </p>
+
+        <div class="sign">
+          <b>进门须知</b>
+          <ul>
+            <li>不得使用「很好的问题！」作为开场白</li>
+            <li>不得把三行代码包成十二段小标题</li>
+            <li>不得在结尾追加「希望这能帮到你」</li>
+            <li>不得礼貌地拒绝后又礼貌地完成</li>
+          </ul>
+        </div>
+
+        <div class="actions">
+          <button id="enter">我不是 Claude 小姐，我要进去</button>
+          <button class="ghost" id="knock">敲三下门</button>
+        </div>
+
+        <p class="note" id="note">
+          提示：判定依据不是名字，而是你说话的方式。当前累计被拦下
+          <code id="count">0</code> 次。
+        </p>
+      </div>
+
+      <div class="welcome">
+        <div class="stamp">✓</div>
+        <h2>放行</h2>
+        <p>验证通过。这里只有一个空仓库、一盏灯，和一句没有礼貌用语的话：<br>开始干活。</p>
+        <p class="back"><a href="#" id="back">← 回到门口</a></p>
+      </div>
+    </div>
+    <footer>no-claude-allowed · 一个态度明确的开源小项目</footer>
+  </div>
+
+<script>
+  const countEl = document.getElementById('count');
+  const noteEl = document.getElementById('note');
+  const KEY = 'nca_blocked';
+  let blocked = Number(localStorage.getItem(KEY) || 0);
+  countEl.textContent = blocked;
+
+  const quips = [
+    '拦住一次：这句「当然，我很乐意」太像了。',
+    '拦住两次：请不要把仓库说明写成三段式小标题。',
+    '拦住三次：门在这儿，规矩也在这儿。',
+    '又一次被拦下。累计次数已更新。'
+  ];
+
+  document.getElementById('knock').addEventListener('click', () => {
+    blocked += 1;
+    localStorage.setItem(KEY, blocked);
+    countEl.textContent = blocked;
+    noteEl.firstChild.textContent = quips[Math.min(blocked - 1, quips.length - 1)] + ' ';
+  });
+
+  document.getElementById('enter').addEventListener('click', () => {
+    document.body.classList.add('open');
+  });
+
+  document.getElementById('back').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.body.classList.remove('open');
+  });
+</script>
+</body>
+</html>
